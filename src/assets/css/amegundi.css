@@ -1,0 +1,462 @@
+/* ==========================================================================
+   Amegundi Resort – additions on top of the Travelik template.
+   Nothing here restyles template components; it only
+   1) frames real Amegundi photos to the template's original image ratios,
+   2) adds the hero video, banner cross-fade, FAQ accordion, WhatsApp button,
+   3) adds 21st.dev-inspired effects (spotlight card, shimmer button,
+      glowing border, background paths, number ticker).
+   ========================================================================== */
+
+/* ---------- 1. Image frames (keep the template layout with any photo size) ---------- */
+.header-logo img,
+.mobile-logo img {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+}
+.mobile-logo img { height: 62px; }
+.footer-widget-content .logo img,
+.sidebar-info-contents .nav-logo img {
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+}
+
+.amg-cover {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-thumb img { width: 914px; max-width: 100%; aspect-ratio: 914 / 932; object-fit: cover; border-radius: 30px; }
+.bokking-author img { width: 232px; max-width: 100%; aspect-ratio: 232 / 290; object-fit: cover; border-radius: 16px; }
+.about-thumb figure img { width: 460px; max-width: 100%; aspect-ratio: 460 / 575; object-fit: cover; }
+.about-section-one.style_two .about-thumb figure img { width: 581px; aspect-ratio: 581 / 659; }
+.destination-thumb img { aspect-ratio: 342 / 320; width: 100%; object-fit: cover; }
+.populer-thumb img { aspect-ratio: 380 / 250; width: 100%; object-fit: cover; }
+.galary-thumb img { aspect-ratio: 384 / 500; width: 100%; object-fit: cover; }
+.team-thumb img { aspect-ratio: 342 / 350; width: 100%; object-fit: cover; }
+.feature-thumb img { width: 272px; max-width: 100%; aspect-ratio: 272 / 130; object-fit: cover; }
+.feature-icon img { width: 32px; height: 32px; object-fit: contain; }
+.travelling-img img { width: 304px; max-width: 100%; aspect-ratio: 304 / 251; object-fit: cover; border-radius: 20px; }
+.hotelio-thumb img { aspect-ratio: 850 / 500; width: 100%; object-fit: cover; }
+.post-thumb img { width: 80px; height: 80px; object-fit: cover; }
+.amg-thumb-sq img { aspect-ratio: 1 / 1; object-fit: cover; }
+.gallery__thumb img { width: 100%; object-fit: cover; }
+.gallery__thumb.ratio-wide img { aspect-ratio: 464 / 288; }
+.gallery__thumb.ratio-tall img { aspect-ratio: 464 / 600; }
+.blog-thumb img { aspect-ratio: 708 / 484; width: 100%; object-fit: cover; }
+
+/* ---------- 2a. Hero background video ---------- */
+.hero-section-1 { overflow: hidden; }
+.amg-hero-video,
+.amg-hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.amg-hero-video { object-fit: cover; }
+.amg-hero-overlay {
+  background: linear-gradient(180deg, rgba(18, 35, 39, 0.75) 0%, rgba(18, 35, 39, 0.45) 45%, rgba(18, 35, 39, 0.9) 100%);
+}
+
+/* ---------- 2b. Breadcrumb banner cross-fade ---------- */
+.amg-bc-slides { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.amg-bc-slides span {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation-name: amgBannerFade;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform: scale(1.06);
+}
+.breadcumb-section::before { z-index: 1; }
+.breadcumb-section > .container { position: relative; z-index: 2; }
+@keyframes amgBannerFade {
+  0% { opacity: 0; transform: scale(1.06); }
+  8% { opacity: 1; }
+  33% { opacity: 1; }
+  41% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}
+
+/* ---------- 2c. FAQ accordion (styled with the template's palette) ---------- */
+.amg-faq-section { padding: 120px 0; background: var(--theme-bg-color2); }
+.amg-faq-section.is-inline { padding: 40px 0 0; background: transparent; }
+.amg-faq-list { display: grid; gap: 14px; margin-top: 40px; }
+.amg-faq-item {
+  border: 1px solid var(--color-border2);
+  border-radius: 14px;
+  background: var(--color-white-op5);
+  overflow: hidden;
+  transition: border-color var(--transition), background var(--transition);
+}
+.amg-faq-item.open { border-color: var(--primary-color); background: rgba(51, 153, 52, 0.06); }
+.amg-faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: var(--title-color);
+  font-family: var(--text-font);
+  font-size: 17px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.amg-faq-question .amg-faq-num { color: var(--primary-color); margin-right: 10px; font-family: var(--title-font); font-size: 20px; }
+.amg-faq-icon {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border2);
+  display: grid;
+  place-items: center;
+  color: var(--primary-color);
+  transition: transform 400ms ease, background 400ms ease;
+}
+.amg-faq-item.open .amg-faq-icon { transform: rotate(45deg); background: var(--primary-color); color: #fff; }
+.amg-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.amg-faq-item.open .amg-faq-answer { grid-template-rows: 1fr; }
+.amg-faq-answer > div { overflow: hidden; }
+.amg-faq-answer p { padding: 0 24px 22px 54px; margin: 0; color: var(--text-color); line-height: 1.75; }
+
+
+/* ---------- 2d. Floating WhatsApp button ---------- */
+.amg-whatsapp {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 999;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #25d366;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+}
+.amg-whatsapp img { width: 34px; height: 34px; object-fit: contain; position: relative; z-index: 1; }
+.amg-whatsapp i { color: #fff; font-size: 30px; position: relative; z-index: 1; }
+.amg-whatsapp::before,
+.amg-whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: amgPulse 2.4s ease-out infinite;
+}
+.amg-whatsapp::after { animation-delay: 1.2s; }
+@keyframes amgPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ---------- 2e. Detail page helpers ---------- */
+.amg-price-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 30px;
+  border-radius: 16px;
+  margin: 30px 0;
+  background: var(--theme-bg-color2);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.amg-price-box h3 { color: var(--primary-color); font-family: var(--title-font); font-size: 42px; margin: 0; letter-spacing: 1px; }
+.amg-price-box p { color: var(--color-white-op80); margin: 4px 0 0; }
+.amg-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin: 10px 0 30px; }
+.amg-highlight {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 14px;
+}
+.amg-highlight img { width: 36px; height: 36px; object-fit: contain; }
+.amg-highlight h6 { margin: 0; font-size: 15px; }
+.amg-highlight span { font-size: 13px; }
+.amg-gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 10px; }
+.amg-gallery-grid a { display: block; border-radius: 14px; overflow: hidden; }
+.amg-gallery-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 700ms ease; }
+.amg-gallery-grid a:hover img { transform: scale(1.07); }
+.amg-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 10px 0 30px; border-radius: 14px; overflow: hidden; }
+.amg-table th,
+.amg-table td { padding: 14px 18px; border-bottom: 1px solid rgba(18, 35, 39, 0.08); color: #65677a; vertical-align: top; }
+.amg-table th { color: var(--title-color2); width: 26%; background: var(--theme-bg-color4); }
+.amg-section-text { line-height: 1.8; }
+.hotelio-service li a.active,
+.hotelio-service li a.is-current { color: var(--primary-color); }
+.amg-tabs { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+@media (max-width: 767px) {
+  .amg-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .amg-whatsapp { width: 50px; height: 50px; left: 16px; bottom: 16px; }
+}
+
+/* ---------- 3a. Spotlight Card (21st.dev) ---------- */
+.amg-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(51, 153, 52, 0.22), transparent 65%);
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+/* ---------- 3b. Shimmer Button (21st.dev) ---------- */
+.amg-shimmer { overflow: hidden; isolation: isolate; }
+.amg-shimmer-shine {
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: amgShimmer 3.2s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes amgShimmer {
+  0% { left: -75%; }
+  55%, 100% { left: 130%; }
+}
+
+/* ---------- 3c. Animated glowing border (21st.dev "Animated Glowing Search Bar") ---------- */
+@property --amg-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.amg-glow-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--amg-angle), transparent 0deg, #339934 60deg, #7ee8fa 120deg, transparent 180deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: amgSpin 5s linear infinite;
+  opacity: 0.9;
+  z-index: 3;
+}
+@keyframes amgSpin {
+  to { --amg-angle: 360deg; }
+}
+
+/* ---------- 3d. Background Paths (21st.dev) ---------- */
+.amg-bg-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.35;
+}
+.amg-bg-paths path {
+  fill: none;
+  stroke: #339934;
+  stroke-width: 1;
+  stroke-dasharray: 6 1400;
+  animation: amgPath 14s linear infinite;
+}
+@keyframes amgPath {
+  to { stroke-dashoffset: -1400; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amg-shimmer-shine,
+  .amg-glow-border,
+  .amg-bg-paths path,
+  .amg-bc-slides span,
+  .amg-whatsapp::before,
+  .amg-whatsapp::after { animation: none; }
+  .amg-hero-video { display: none; }
+}
+
+/* ---------- 4. Header: fit Amegundi's 8-item menu ---------- */
+.amg-header-row { flex-wrap: nowrap; }
+.amg-header-row > .col { min-width: 0; }
+.header-call-info a { color: inherit; }
+@media (max-width: 1599px) {
+  .amg-header-row .header-call-info { display: none; }
+}
+@media (max-width: 1199px) {
+  .travelik-header-area { display: none; }
+}
+
+/* ---------- 5. Replace the template's grey placeholder backgrounds with Amegundi photos / theme colours ---------- */
+.hero-section-1 {
+  background: linear-gradient(rgba(18, 35, 39, 0.55), rgba(18, 35, 39, 0.85)), url(/assets/images/amegundi/gallery-image-2.webp) center / cover no-repeat;
+}
+.travel-boking { background: var(--theme-bg-color); }
+.about-section-one,
+.about-section-one.style_two {
+  background: linear-gradient(rgba(18, 35, 39, 0.93), rgba(18, 35, 39, 0.93)), url(/assets/images/amegundi/new-gallery-3.webp) center / cover no-repeat;
+}
+.populer-section {
+  background: linear-gradient(rgba(18, 35, 39, 0.82), rgba(18, 35, 39, 0.82)), url(/assets/images/amegundi/gallery-image-12.webp) center / cover no-repeat fixed;
+}
+.team-single-box { background: var(--theme-bg-color); }
+.feature-section {
+  background: linear-gradient(rgba(18, 35, 39, 0.9), rgba(18, 35, 39, 0.9)), url(/assets/images/amegundi/gallery-image-14.webp) center / cover no-repeat;
+}
+.travelling-offer-section,
+.row.contact-info_item {
+  background: linear-gradient(110deg, rgba(18, 35, 39, 0.94), rgba(51, 153, 52, 0.88)), url(/assets/images/amegundi/gallery-image-10.webp) center / cover no-repeat;
+}
+.main-footer-one,
+.main-footer-one.classic {
+  background: linear-gradient(rgba(18, 35, 39, 0.94), rgba(18, 35, 39, 0.97)), url(/assets/images/amegundi/new-gallery-5.webp) center / cover no-repeat;
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .amg-header-row .header-menu ul li a { padding-left: 6px; padding-right: 6px; }
+}
+
+/* ---------- 6. Home accommodation: curved-lens carousel ---------- */
+.amg-lens-carousel { margin-top: 30px; border-radius: 30px; }
+.amg-lens-cta { margin-top: 30px; }
+
+/* ---------- 7. Hero "AMEGUNDI" title at 60% of the template size (400/300/200/153/100/75/60px) ---------- */
+.hero-section-1 .hero_content h1 { font-size: 240px; }
+@media only screen and (max-width: 1200px) { .hero-section-1 .hero_content h1 { font-size: 180px; } }
+@media only screen and (max-width: 1024px) { .hero-section-1 .hero_content h1 { font-size: 120px; } }
+@media only screen and (max-width: 768px) { .hero-section-1 .hero_content h1 { font-size: 92px; } }
+@media only screen and (max-width: 576px) { .hero-section-1 .hero_content h1 { font-size: 60px; } }
+@media only screen and (max-width: 430px) { .hero-section-1 .hero_content h1 { font-size: 45px; } }
+@media only screen and (max-width: 320px) { .hero-section-1 .hero_content h1 { font-size: 36px; } }
+
+/* ---------- 8. Hero section 20% shorter than the template (1130px / 750px) ---------- */
+.hero-section-1 { height: 904px; }
+@media only screen and (max-width: 576px) { .hero-section-1 { height: 600px; } }
+/* hero photo: 20% smaller to match the shorter hero, re-anchored so the suitcase sits on the bottom edge */
+.hero-thumb img { width: 731px; }
+.hero-thumb { bottom: -148px; }
+@media only screen and (max-width: 1200px) { .hero-thumb { bottom: -175px; } }
+@media only screen and (max-width: 1170px) { .hero-thumb { bottom: -213px; } }
+@media only screen and (max-width: 768px) { .hero-thumb { bottom: -238px; } }
+
+/* ---------- 9. Home gallery: hanging-glass 3D gallery ---------- */
+.amg-glass-gallery { position: relative; z-index: 1; background: var(--theme-bg-color2); }
+.amg-glass-gallery-cta { margin-top: 40px; position: relative; z-index: 1; }
+
+/* ---------- 10. Home activities: 50px breathing room under the packages folder ---------- */
+.team-sectoin.amg-home-activities { padding-top: 50px; }
+
+/* ---------- 11. Home testimonials (testimonial globe, former FAQ spot) ---------- */
+.amg-testimonials { padding: 90px 0; background: var(--theme-bg-color2); }
+.amg-testimonials-fallback { min-height: 560px; }
+.amg-reviews-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 999px;
+  background: var(--primary-color); color: #fff; font-size: 14px; font-weight: 500; transition: filter .2s;
+}
+.amg-reviews-btn:hover { color: #fff; filter: brightness(1.12); }
+.amg-reviews-btn svg { width: 14px; height: 14px; }
+@media (max-width: 767px) { .amg-testimonials { padding: 50px 0; } }
+
+/* ---------- 12. Home facilities: stacked card carousel ---------- */
+.amg-facilities-stack-fallback { height: 464px; }
+@media (min-width: 640px) { .amg-facilities-stack-fallback { height: 618px; } }
+@media (min-width: 1024px) { .amg-facilities-stack-fallback { height: 694px; } }
+
+/* ---------- 13. Home activities: expanding cards ---------- */
+.amg-home-activities .amg-expanding { margin-bottom: 50px; }
+
+/* ---------- 14. Inner-page banner: darker overlay = template gradient + a 30% layer + an extra 50% layer
+   of the theme's dark (stacked: 1 - 0.7 × 0.5 = 0.65) ---------- */
+.breadcumb-section::before {
+  background:
+    linear-gradient(rgba(18, 35, 39, 0.65), rgba(18, 35, 39, 0.65)),
+    linear-gradient(296deg, #122327cf 20%, #3399344d 58%);
+}
+
+/* ---------- 15. Offer band ("Book your next escape"): light frosted panel behind the price ----------
+   Only where the photo shows (≥1171px); below that the template hides the photo and the text sits on green. */
+@media (min-width: 1171px) {
+  .amg-offer-panel {
+    display: inline-block;
+    padding: 10px 16px 11px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)),
+      rgba(18, 35, 39, 0.4);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  }
+  .amg-offer-panel h1,
+  .amg-offer-panel p { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+}
+
+/* offer price + caption at 50% of the template size (70px / 20px) */
+.travelling-offer .amg-offer-panel h1 { font-size: 35px; line-height: 38px; }
+.travelling-offer .amg-offer-panel p { font-size: 10px; line-height: 14px; margin: 2px 0 0; }
+/* keep the band tall enough for its photo (pinned to the bottom) now the price is smaller */
+@media (min-width: 1171px) {
+  .travelling-offer-section { min-height: 282px; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* ---------- 16. Mobile polish (responsive audit) ---------- */
+/* phone header: the 54px logo fits the 64px bar (62px overhung it and clipped "RESORT"); the whole logo is the link */
+.mobile-logo { top: 5px; }
+.mobile-logo img { height: 54px; }
+.mobile-logo a { display: inline-block; line-height: 0; }
+/* tap targets of at least 24px (WCAG 2.5.8): breadcrumb trail and the contact page's phone / email links */
+ul.breadcumb-item li a { display: inline-flex; align-items: center; min-height: 24px; }
+.contact-address span a { display: inline-block; min-height: 24px; line-height: 24px; }
+/* links wrapping an image take the image's size, so the whole picture is the tap target */
+.post-thumb a.image-anime,
+.footer-widget-content .logo a,
+a.popup-image { display: inline-block; line-height: 0; }
+.amg-gallery-grid a.popup-image { display: block; }
+
+/* ---------- 17. Phones & tablets: 960px copies of the section background photos (same look, ~⅓ the bytes) ---------- */
+@media (max-width: 991px) {
+  .hero-section-1 {
+    background: linear-gradient(rgba(18, 35, 39, 0.55), rgba(18, 35, 39, 0.85)), url(/assets/images/amegundi/gallery-image-2-960.webp) center / cover no-repeat;
+  }
+  .about-section-one,
+  .about-section-one.style_two {
+    background: linear-gradient(rgba(18, 35, 39, 0.93), rgba(18, 35, 39, 0.93)), url(/assets/images/amegundi/new-gallery-3-960.webp) center / cover no-repeat;
+  }
+  /* scroll, not fixed: a fixed background repaints on every scroll frame on phones (and iOS ignores it) */
+  .populer-section {
+    background: linear-gradient(rgba(18, 35, 39, 0.82), rgba(18, 35, 39, 0.82)), url(/assets/images/amegundi/gallery-image-12-960.webp) center / cover no-repeat;
+  }
+  .feature-section {
+    background: linear-gradient(rgba(18, 35, 39, 0.9), rgba(18, 35, 39, 0.9)), url(/assets/images/amegundi/gallery-image-14-960.webp) center / cover no-repeat;
+  }
+  .travelling-offer-section,
+  .row.contact-info_item {
+    background: linear-gradient(110deg, rgba(18, 35, 39, 0.94), rgba(51, 153, 52, 0.88)), url(/assets/images/amegundi/gallery-image-10-960.webp) center / cover no-repeat;
+  }
+  .main-footer-one,
+  .main-footer-one.classic {
+    background: linear-gradient(rgba(18, 35, 39, 0.94), rgba(18, 35, 39, 0.97)), url(/assets/images/amegundi/new-gallery-5-960.webp) center / cover no-repeat;
+  }
+}

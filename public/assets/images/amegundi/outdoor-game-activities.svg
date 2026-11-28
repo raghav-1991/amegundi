@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82.363" height="82.363" viewBox="0 0 82.363 82.363">
+  <g id="Outdoor_Game" data-name="Outdoor Game" transform="translate(-2968.999 -109)">
+    <g id="Group_681" data-name="Group 681" transform="translate(2968.999 109)" opacity="0">
+      <g id="Group_6316" data-name="Group 6316">
+        <rect id="Rectangle_482" data-name="Rectangle 482" width="82.363" height="82.363" fill="#fff"/>
+      </g>
+    </g>
+    <g id="cricket-bat" transform="translate(2975.861 115.861)">
+      <path id="Path_36" data-name="Path 36" d="M0,328.255a13.293,13.293,0,0,0,11.261,13.12V315.135A13.293,13.293,0,0,0,0,328.255Z" transform="translate(0 -272.886)" fill="#222624"/>
+      <path id="Path_37" data-name="Path 37" d="M114,315.135v26.241a13.274,13.274,0,0,0,0-26.241Z" transform="translate(-98.717 -272.886)" fill="#222624"/>
+      <path id="Path_38" data-name="Path 38" d="M358.142,351.978l-16.185-16.185c-.076.081-.152.163-.231.243l-5.688,5.688c-.079.079-.161.155-.243.231L351.98,358.14a4.357,4.357,0,0,0,6.162-6.162Z" transform="translate(-290.777 -290.775)" fill="#222624"/>
+      <path id="Path_39" data-name="Path 39" d="M48.1,33.886,14.808.589a2.011,2.011,0,0,0-2.844,0L.589,11.965a2.011,2.011,0,0,0,0,2.844l33.3,33.3a6.04,6.04,0,0,0,8.532,0L48.1,42.417A6.04,6.04,0,0,0,48.1,33.886Z" transform="translate(0)" fill="#222624"/>
+    </g>
+  </g>
+</svg>

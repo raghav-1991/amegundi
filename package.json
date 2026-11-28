@@ -1,0 +1,34 @@
+{
+  "name": "amegundi-react",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Amegundi Resort website (React) built on the Travelik template",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/download-images.mjs --soft",
+    "dev": "vite",
+    "prebuild": "node scripts/download-images.mjs --soft",
+    "build": "vite build",
+    "preview": "vite preview",
+    "download-images": "node scripts/download-images.mjs",
+    "optimize-media": "node scripts/optimize-media.mjs"
+  },
+  "dependencies": {
+    "cobe": "^2.0.1",
+    "gsap": "^3.13.0",
+    "lucide-react": "^1.82.0",
+    "motion": "^14.14.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0",
+    "swiper": "^14.5.0",
+    "three": "^0.187.0",
+    "vanilla-tilt": "^1.8.1"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "sharp": "^0.35.5",
+    "vite": "^7.0.0"
+  }
+}

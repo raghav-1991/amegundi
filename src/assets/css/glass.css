@@ -1,0 +1,316 @@
+/* ==========================================================================
+   Glass UI layer – frosted surfaces on top of the Travelik template.
+   Loaded last from src/main.jsx so it wins over template rules of equal weight.
+
+   A. Tokens (dark resort palette, brand green from --primary-color)
+   B. Page shell + fixed background photo (<GlassBackground />)
+   C. Reusable glass-* classes for new markup
+   D. Template components mapped onto the same surfaces
+   E. Accessibility fallbacks
+   ========================================================================== */
+
+/* ---------- A. Tokens ---------- */
+:root {
+  --glass-ink: #ffffff;
+  --glass-muted: rgb(225 236 231 / 82%);
+  --glass-line: rgb(255 255 255 / 14%);
+  --glass-rim: rgb(255 255 255 / 17%);
+  --glass-edge-light: rgb(255 255 255 / 28%);
+  --glass-edge-shade: rgb(0 0 0 / 32%);
+  --glass-gloss: rgb(255 255 255 / 9%);
+  --glass-frame: rgb(16 32 35 / 45%);
+  --glass-rail: rgb(14 29 32 / 55%);
+  --glass-card: rgb(20 38 42 / 55%);
+  --glass-card-light: rgb(255 255 255 / 7%);
+  --glass-raised: rgb(255 255 255 / 13%);
+  --glass-inner: rgb(255 255 255 / 6%);
+  --glass-surface: #15272b;
+  --glass-primary: var(--primary-color);
+  --glass-primary-ink: #ffffff;
+  --glass-pick: var(--primary-color);
+  --glass-pick-ink: #ffffff;
+  --glass-focus: #8ee08f;
+  --glass-shadow: 0 0 0;
+  --glass-frost: 14px;
+  --glass-page-bg: #122327;
+  --glass-photo-filter: saturate(0.9) brightness(0.62);
+}
+
+/* ---------- B. Page shell ---------- */
+.glass-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: var(--glass-page-bg);
+}
+.glass-page :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+.glass-bg,
+.glass-bg-tint {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.glass-bg {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 60%;
+  filter: var(--glass-photo-filter);
+}
+/* Strong tint: text that sits straight on the photo (detail pages) stays AA-readable */
+.glass-bg-tint {
+  z-index: -1;
+  background:
+    linear-gradient(116deg, rgb(51 153 52 / 16%), transparent 45%),
+    linear-gradient(180deg, rgb(18 35 39 / 80%), rgb(18 35 39 / 70%) 45%, rgb(18 35 39 / 86%));
+}
+
+/* ---------- C. Reusable glass-* classes ---------- */
+.glass-bar,
+.glass-stage,
+.glass-panel {
+  border: 1px solid var(--glass-rim);
+  box-shadow:
+    inset 1px 1px 1px var(--glass-edge-light),
+    inset -1px -1px 1px var(--glass-edge-shade),
+    0 7px 20px rgb(var(--glass-shadow) / 25%);
+}
+
+/* Navbars and docks (pill rail) */
+.glass-bar {
+  border-radius: 999px;
+  background: linear-gradient(165deg, var(--glass-gloss), transparent 32% 73%, var(--glass-gloss)), var(--glass-rail);
+  backdrop-filter: blur(15px) saturate(1.35);
+  -webkit-backdrop-filter: blur(15px) saturate(1.35);
+}
+
+/* Large frosted sheet */
+.glass-stage {
+  border-radius: 34px;
+  background:
+    linear-gradient(148deg, var(--glass-gloss), transparent 19% 77%, color-mix(in srgb, var(--glass-gloss) 48%, transparent)),
+    var(--glass-frame);
+  box-shadow:
+    inset 1px 1px 1px var(--glass-edge-light),
+    inset -1px -1px 1px var(--glass-edge-shade),
+    inset 0 0 7px var(--glass-gloss),
+    0 1px 3px rgb(var(--glass-shadow) / 25%),
+    0 22px 72px rgb(var(--glass-shadow) / 35%);
+  backdrop-filter: blur(var(--glass-frost)) saturate(1.24);
+  -webkit-backdrop-filter: blur(var(--glass-frost)) saturate(1.24);
+}
+
+/* Cards and panels */
+.glass-panel {
+  border-radius: 20px;
+  padding: 15px 16px;
+  background: linear-gradient(144deg, var(--glass-card-light), transparent 66%), var(--glass-card);
+  box-shadow:
+    inset 0 1px 1px var(--glass-edge-light),
+    inset 0 -1px 1px var(--glass-edge-shade),
+    0 6px 18px rgb(var(--glass-shadow) / 22%);
+}
+
+/* Inputs, chips, segmented controls, table headers */
+.glass-inner {
+  border: 1px solid var(--glass-line);
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 0 var(--glass-gloss);
+}
+.glass-raised { background: var(--glass-raised); }
+.glass-pick {
+  background: var(--glass-pick);
+  color: var(--glass-pick-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 2px 7px rgb(var(--glass-shadow) / 30%);
+}
+.glass-muted { color: var(--glass-muted); }
+
+.glass-btn-primary,
+.glass-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.glass-btn-primary { background: var(--glass-primary); color: var(--glass-primary-ink); }
+.glass-btn-primary:hover { filter: brightness(1.12); }
+.glass-btn-secondary { background: var(--glass-raised); border-color: var(--glass-rim); color: var(--glass-ink); }
+.glass-btn-secondary:hover { background: var(--glass-surface); }
+
+/* Dialogs: solid surface on a blurred backdrop */
+.glass-dialog {
+  border-radius: 23px;
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-surface);
+  color: var(--glass-ink);
+  box-shadow: 0 20px 80px rgb(var(--glass-shadow) / 50%);
+}
+.glass-overlay {
+  background: rgb(10 20 22 / 70%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (max-width: 760px) {
+  .glass-stage { border-radius: 23px; }
+  .glass-bar:not(.glass-keep-pill) { border-radius: 21px; }
+  .glass-panel { padding: 12px; }
+}
+
+/* ---------- D. Template components ---------- */
+
+/* D1-D2. Header and navigation keep the template styling (no glass). */
+
+/* D3. Cards and panels */
+.destination-single-box,
+.populer-single-box,
+.feature-single-box,
+.team-single-box,
+.hotelio-category-box,
+.amg-highlight,
+.amg-price-box,
+.amg-faq-item,
+.contact-form-box,
+.travel-boking,
+.hero-section-1 .hero-journey-box {
+  border: 1px solid var(--glass-rim);
+  background: linear-gradient(144deg, var(--glass-card-light), transparent 66%), var(--glass-card);
+  box-shadow:
+    inset 0 1px 1px var(--glass-edge-light),
+    inset 0 -1px 1px var(--glass-edge-shade),
+    0 6px 18px rgb(var(--glass-shadow) / 22%);
+  backdrop-filter: blur(var(--glass-frost)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--glass-frost)) saturate(1.2);
+}
+.hotelio-category-box { border-radius: 20px; }
+.contact-form-box { border-radius: 26px; }
+.amg-faq-item.open {
+  border-color: var(--primary-color);
+  background: linear-gradient(144deg, var(--glass-card-light), transparent 66%), rgb(51 153 52 / 14%);
+}
+
+/* D4. Formerly white sections: let the page photo through, switch to light text */
+.travel-appoinment,
+.contact-section__inner { background: transparent; }
+
+.breadcumb-content h1,
+ul.breadcumb-item li,
+ul.breadcumb-item li a { color: var(--glass-ink); }
+
+.category-title,
+.category-content h2 a,
+.hotelio-title h2,
+.form__title { color: var(--glass-ink); }
+.category-title:before { background: var(--primary-color); }
+.category-content h3 { color: var(--glass-muted); }
+ul.hotelio-service li { border-bottom-color: var(--glass-line); }
+ul.hotelio-service li a,
+ul.hotelio-service li a i,
+ul.hotelio-service li span i { color: var(--glass-ink); }
+ul.hotelio-service li a:hover,
+ul.hotelio-service li a:hover i,
+ul.hotelio-service li a.active,
+ul.hotelio-service li a.active i { color: var(--primary-color); }
+.hotelio-description,
+.amg-section-text { color: var(--glass-muted); }
+.hotelio-single-box ul li { color: var(--glass-ink); }
+.hotelio-single-box ul li img { background: var(--glass-raised); }
+
+/* Tags -> glass chips */
+ul.list_category li a {
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 0 var(--glass-gloss);
+  color: var(--glass-ink);
+}
+ul.list_category li a:hover {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* Package highlights */
+.amg-highlight h6 { color: var(--glass-ink); }
+.amg-highlight span { color: var(--glass-muted); }
+.amg-highlight img { filter: brightness(0) invert(1); opacity: 0.9; }
+
+/* Segmented tabs (Events page) */
+.amg-tabs .tab-buttons { flex-wrap: wrap; gap: 10px; }
+.amg-tabs .tab-buttons .tab {
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 0 var(--glass-gloss);
+  color: var(--glass-ink);
+}
+.amg-tabs .tab-buttons .tab:hover { background: var(--glass-raised); }
+.amg-tabs .tab-buttons .tab.active {
+  border-color: transparent;
+  background: var(--glass-pick);
+  color: var(--glass-pick-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 2px 7px rgb(var(--glass-shadow) / 30%);
+}
+
+/* Data table: solid surface, glass header cells */
+.amg-table { background: var(--glass-surface); border: 1px solid var(--glass-rim); }
+.amg-table th,
+.amg-table td { color: var(--glass-muted); border-bottom-color: var(--glass-line); }
+.amg-table th { color: var(--glass-ink); background: var(--glass-inner); }
+
+/* D5. Form fields -> glass inner */
+.form-box input,
+.form-box textarea,
+.travel-appoinment .form-box input,
+.travel-appoinment .form-box textarea,
+.booking-input-box select,
+.booking-input-box input {
+  border: 1px solid var(--glass-line);
+  background: var(--glass-inner);
+  box-shadow: inset 0 1px 0 var(--glass-gloss);
+  color: var(--glass-ink);
+}
+.form-box input::placeholder,
+.form-box textarea::placeholder { color: var(--glass-muted); }
+.form-box input:focus,
+.form-box textarea:focus { border-color: var(--primary-color); background: var(--glass-raised); }
+.booking-input-box select option { background: var(--glass-surface); color: var(--glass-ink); }
+
+/* D6. Lightbox backdrop */
+.mfp-bg {
+  background: rgb(10 20 22 / 70%);
+  opacity: 1;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- E. Accessibility fallbacks ---------- */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .glass-bar,
+  .glass-stage,
+  .glass-panel,
+  .destination-single-box,
+  .populer-single-box,
+  .feature-single-box,
+  .team-single-box,
+  .hotelio-category-box,
+  .amg-highlight,
+  .amg-price-box,
+  .amg-faq-item,
+  .contact-form-box,
+  .travel-boking,
+  .hero-section-1 .hero-journey-box {
+    background: var(--glass-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

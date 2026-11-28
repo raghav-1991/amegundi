@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82.363" height="82.363" viewBox="0 0 82.363 82.363">
+  <g id="occupancy" transform="translate(-3529.182 -861)">
+    <g id="Group_681" data-name="Group 681" transform="translate(3529.182 861)" opacity="0">
+      <g id="Group_6316" data-name="Group 6316">
+        <rect id="Rectangle_482" data-name="Rectangle 482" width="82.363" height="82.363" fill="#fff"/>
+      </g>
+    </g>
+    <g id="XMLID_507_" transform="translate(3531.327 825.034)">
+      <path id="XMLID_518_" d="M120,255h41.333v9.185H120Z" transform="translate(-101.63 -177.852)" fill="#222624"/>
+      <path id="XMLID_692_" d="M13.778,255H4.593A4.593,4.593,0,0,0,0,259.593H13.778Z" transform="translate(0 -177.852)" fill="#222624"/>
+      <path id="XMLID_693_" d="M64.3,319.593H13.778V315H0v13.778H78.073V315H64.3Z" transform="translate(0 -228.667)" fill="#222624"/>
+      <path id="XMLID_694_" d="M420,259.593h13.778A4.593,4.593,0,0,0,429.185,255H420Z" transform="translate(-355.705 -177.852)" fill="#222624"/>
+      <path id="XMLID_695_" d="M75,435v4.592h9.185V435Z" transform="translate(-63.519 -330.297)" fill="#222624"/>
+      <path id="XMLID_696_" d="M375,435v4.592h9.185V435Z" transform="translate(-317.593 -330.297)" fill="#222624"/>
+      <path id="XMLID_697_" d="M270,195v4.592h13.778v-2.3a2.3,2.3,0,0,0-2.3-2.3Z" transform="translate(-228.667 -127.037)" fill="#222624"/>
+      <path id="XMLID_698_" d="M63.37,63.37H90.925a6.889,6.889,0,0,1,6.889,6.889v2.3H109.3V45H99.159l-4.593,4.593H90.925v6.889H86.333V49.593H79.444v6.889H74.851V49.593H67.963v6.889H63.37V49.593H59.729L55.136,45H45V72.555H56.481v-2.3A6.889,6.889,0,0,1,63.37,63.37Z" transform="translate(-38.111)" fill="#222624"/>
+      <path id="XMLID_699_" d="M150,197.3v2.3h13.778V195H152.3A2.3,2.3,0,0,0,150,197.3Z" transform="translate(-127.037 -127.037)" fill="#222624"/>
+    </g>
+  </g>
+</svg>
