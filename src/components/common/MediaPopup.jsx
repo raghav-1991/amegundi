@@ -7,6 +7,16 @@ import { useLocation } from "react-router-dom";
  * on the page opens here. The markup re-uses the template's magnific-popup.css classes.
  */
 
+const OPEN_EVENT = "amg:open-images";
+
+/**
+ * Open the image popup from code (for things that aren't links, e.g. a WebGL scene):
+ * openImagePopup(["/a.webp", "/b.webp"], 1)
+ */
+export function openImagePopup(items, index = 0) {
+  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { items, index } }));
+}
+
 function toEmbedUrl(url) {
   try {
     const u = new URL(url, window.location.href);
@@ -52,8 +62,17 @@ export default function MediaPopup() {
         setPopup({ type: "image", items: links.map((a) => a.getAttribute("href")), index: links.indexOf(link) });
       }
     };
+    // openImagePopup(items, index)
+    const onOpen = (e) => {
+      const { items = [], index = 0 } = e.detail || {};
+      if (items.length) setPopup({ type: "image", items, index: Math.max(0, Math.min(index, items.length - 1)) });
+    };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener(OPEN_EVENT, onOpen);
+    };
   }, []);
 
   // Keyboard + lock page scroll while open

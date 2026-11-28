@@ -158,7 +158,10 @@ const CSS =
 
 /**
  * images:   [{ src, alt? }]  – same-origin or CORS-enabled photos
- * autoPlay: pan the row and strike a pane now and then until someone interacts
+ * autoPlay: pan the row (and, when breakable, strike a pane now and then) until someone interacts
+ * breakable: clicking a pane shatters it to reveal the next photo; false turns the glass-break effect off
+ * onSelect(imageIndex): called when a pane is clicked (not dragged) with the index into `images` of the
+ *   photo it shows – e.g. to open a lightbox. Takes the place of the break effect when given.
  */
 export default function HangingGlassGallery({
   images = [],
@@ -166,6 +169,8 @@ export default function HangingGlassGallery({
   title,
   caption,
   autoPlay = true,
+  breakable = true,
+  onSelect,
   height = "100svh",
   className,
   style,
@@ -173,6 +178,9 @@ export default function HangingGlassGallery({
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const countRef = useRef(null);
+  // latest onSelect, read by the scene without rebuilding it when the callback changes
+  const selectRef = useRef(onSelect);
+  selectRef.current = onSelect;
   const list = images;
 
   useEffect(() => {
@@ -369,7 +377,7 @@ export default function HangingGlassGallery({
       st.hover = p ? p.i : -1;
       st.px = (e.offsetX / W) * 2 - 1;
       st.py = (e.offsetY / H) * 2 - 1;
-      canvas.style.cursor = p && !st.drag ? "pointer" : "";
+      canvas.style.cursor = (breakable || selectRef.current) && p && !st.drag ? "pointer" : "";
       if (!st.drag) return;
       const dx = e.clientX - st.lastX;
       st.lastX = e.clientX;
@@ -381,7 +389,8 @@ export default function HangingGlassGallery({
       st.drag = false;
       if (st.moved < 6) {
         const p = pick(e.offsetX, e.offsetY);
-        if (p) strikeFrame(frames[p.i], p.u, p.v, clock);
+        if (p && selectRef.current) selectRef.current(frames[p.i].img);
+        else if (p && breakable) strikeFrame(frames[p.i], p.u, p.v, clock);
       }
     };
     const cancel = () => (st.drag = false);
@@ -473,7 +482,7 @@ export default function HangingGlassGallery({
           }
         }
       });
-      if (autoPlay && !st.touched && !still && clock > st.nextAuto) {
+      if (breakable && autoPlay && !st.touched && !still && clock > st.nextAuto) {
         st.nextAuto = clock + 6.5;
         strikeFrame(frames[nearest], 0.46, 0.58, clock);
       }
@@ -509,7 +518,7 @@ export default function HangingGlassGallery({
       textures.forEach((t) => t.dispose());
       gl.dispose();
     };
-  }, [list, autoPlay]);
+  }, [list, autoPlay, breakable]);
 
   return (
     <div ref={rootRef} className={"hgg-root" + (className ? " " + className : "")} style={{ minHeight: height, height, ...style }}>

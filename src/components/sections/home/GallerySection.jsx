@@ -4,13 +4,14 @@ import NumberTicker from "@/components/ui/NumberTicker";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { img, sized } from "@/data/site";
 import LazyMount from "@/components/common/LazyMount";
+import { openImagePopup } from "@/components/common/MediaPopup";
 
 // three.js is large, so the 3D gallery (and its own "vendor-three" chunk) loads only with this section
 const HangingGlassGallery = lazy(() => import("@/components/ui/HangingGlassGallery"));
 
 // Resort photos for the glass panes (the lighter JPGs from the home gallery). Module-level so the
 // array keeps its identity and the WebGL scene is built once.
-const glassImages = [
+const glassNames = [
   "new-gallery-1.jpg",
   "new-gallery-2.jpg",
   "new-gallery-3.jpg",
@@ -21,7 +22,10 @@ const glassImages = [
   "new-gallery-8.jpg",
   "gallery-image-15.png",
   "gallery-image-2.png",
-].map((name, i) => ({ src: sized(img(name), 960), alt: `Amegundi Resort photo ${i + 1}` }));
+];
+// panes use the 960px copy as a texture; the popup shows the full-size photo
+const glassImages = glassNames.map((name, i) => ({ src: sized(img(name), 960), alt: `Amegundi Resort photo ${i + 1}` }));
+const popupImages = glassNames.map((name) => img(name));
 
 const HEIGHT = "min(90svh, 820px)";
 
@@ -60,7 +64,9 @@ export default function GallerySection() {
                 images={glassImages}
                 eyebrow="Amegundi Resort · Kanakapura Road"
                 title="Moments by the river."
-                caption="Tap a pane to break it. There is always another picture behind the glass."
+                caption="Drag to explore, tap a photo to view it full size."
+                breakable={false}
+                onSelect={(i) => openImagePopup(popupImages, i)}
                 height={HEIGHT}
                 className="amg-glass-gallery"
               />
